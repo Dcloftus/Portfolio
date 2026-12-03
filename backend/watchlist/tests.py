@@ -23,6 +23,10 @@ class WatchlistApiTests(TestCase):
         self.assertEqual(Title.objects.filter(name='Silo').count(), 1)
         self.assertEqual(Title.objects.get(name='Silo').date, datetime.date(2026, 12, 27))
         self.assertIsNone(Title.objects.get(name='Ted Lasso').date)
+        # HBO Max / Hulu swaps
+        self.assertEqual(Title.objects.get(date=datetime.date(2026, 12, 16)).name, 'Elf')
+        self.assertEqual(Title.objects.get(date=datetime.date(2026, 12, 22)).service, 'hulu')
+        self.assertFalse(Title.objects.filter(name='Noelle').exists())
 
     def test_create_update_delete(self):
         res = self.client.post('/watchlist/', {'name': 'Bluey', 'kind': 'show', 'service': 'disney'},
