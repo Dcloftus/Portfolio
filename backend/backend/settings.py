@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'resume.apps.ResumeConfig',
     'projects.apps.ProjectsConfig',
     'loftusco.apps.LoftuscoConfig',
+    'watchlist.apps.WatchlistConfig',
     'corsheaders',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -154,6 +155,14 @@ CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[
     'https://danielloftus.dev',
     'https://www.danielloftus.dev',
 ])
+
+from corsheaders.defaults import default_headers
+
+# The watchlist page sends its shared passcode in this header
+CORS_ALLOW_HEADERS = (*default_headers, 'x-watchlist-key')
+
+# Shared passcode for the /watch page; the API refuses every request while it is blank
+WATCHLIST_PASSCODE = env("WATCHLIST_PASSCODE", default="")
 
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[
     "https://danielloftus.dev",

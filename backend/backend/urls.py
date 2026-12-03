@@ -11,6 +11,7 @@ urlpatterns = [
     path('resume/', include('resume.urls')),
     path('projects/', include('projects.urls')),
     path('loftusco/', include('loftusco.urls')),
+    path('watchlist/', include('watchlist.urls')),
 ]
 
 # Production media is served by nginx; this only kicks in when DEBUG is on

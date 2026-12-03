@@ -15,6 +15,7 @@ import Contact from './pages/Contact/Contact'
 import Polls from './pages/TestPolls';
 import Playground from './pages/Playground/Playground';
 import LoftusCo from './pages/LoftusCo/LoftusCo';
+import Watch from './pages/Watch/Watch';
 
 function App() {
     return (
@@ -32,6 +33,7 @@ function App() {
 					<Route path="/playground" element={<Playground />} />
 					<Route path="/loftusco" element={<LoftusCo />} />
 					<Route path="/polls" element={<Polls />} />
+					<Route path="/watch" element={<Watch />} />
 
 				</Routes>
 			</main>
