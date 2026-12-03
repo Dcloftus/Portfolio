@@ -1,0 +1,362 @@
+.watchWrapper {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+    min-height: 60vh;
+}
+
+.watchContainer {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.watchContainer h1,
+.watchGate h1 {
+    color: var(--primary-color);
+    font-weight: 900;
+}
+
+.watchContainer h4 {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.watchMuted {
+    color: #9a9a9a;
+    font-size: 14px;
+    margin: 0;
+}
+
+.watchError {
+    color: var(--figma-red);
+    font-weight: 700;
+}
+
+/* Header */
+.watchHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.watchHeader p {
+    margin: 8px 0 0;
+}
+
+.watchHeaderActions,
+.watchPickActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.watchButton {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 30px;
+    padding: 8px 24px;
+    color: var(--text-color);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.watchButton:hover {
+    background-color: var(--primary-color-hover);
+    border-color: var(--primary-color-hover);
+}
+
+.watchButton.secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.watchButton.secondary:hover {
+    background-color: rgba(253, 121, 47, 0.12);
+}
+
+/* Passcode gate */
+.watchGate {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 40px;
+}
+
+.watchGate input,
+.watchForm input,
+.watchForm select,
+.watchCardControls select {
+    background-color: transparent;
+    border: 2px solid #555;
+    border-radius: 6px;
+    color: var(--text-color);
+    padding: 8px 10px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.watchGate input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.watchForm select option,
+.watchCardControls select option {
+    background-color: var(--background-color);
+}
+
+/* Tonight's pick */
+.watchPick {
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.watchPick p {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Add form */
+.watchForm {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    align-items: end;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.watchForm label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.watchForm label.wide {
+    grid-column: 1 / -1;
+}
+
+/* Filters */
+.watchFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.watchChip {
+    background: transparent;
+    border: 2px solid #444;
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: var(--text-color);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.watchChip.active {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.watchToggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Week */
+.watchWeek {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1100px) {
+    .watchWeek {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+.watchDay {
+    background-color: #262626;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.watchDay h4 {
+    margin-bottom: 2px;
+    font-size: 17px;
+}
+
+.watchDay.isToday {
+    border-color: var(--primary-color);
+}
+
+.watchTonight {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 12px;
+}
+
+/* Backlog */
+.watchBacklog h4 {
+    margin-bottom: 4px;
+}
+
+.watchBacklogGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+/* Cards */
+.watchCard {
+    background-color: #313131;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.watchCard.isWatched {
+    opacity: 0.55;
+}
+
+.watchCard h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.watchNotes {
+    margin: 0;
+    font-size: 13px;
+    color: #c8c0b9;
+    line-height: 1.4;
+}
+
+.watchCardTop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.watchKind {
+    font-size: 12px;
+    color: #9a9a9a;
+}
+
+.watchRemove {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.watchRemove:hover {
+    color: var(--figma-red);
+}
+
+.watchService,
+.watchVibe {
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 2px 7px;
+    white-space: nowrap;
+}
+
+.service-apple { background-color: #e8e8ed; color: #1d1d1f; }
+.service-disney { background-color: #113ccf; color: #fff; }
+.service-netflix { background-color: #e50914; color: #fff; }
+.service-peacock { background-color: #fcc72c; color: #1a1a1a; }
+.service-paramount { background-color: #0064ff; color: #fff; }
+.service-other { background-color: #555; color: #fff; }
+
+.watchVibe {
+    background-color: transparent;
+    border: 1px solid #555;
+    color: #c8c0b9;
+}
+
+.vibe-scary {
+    border-color: var(--figma-purple);
+    color: var(--figma-purple);
+}
+
+.watchCardControls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.watchCardControls select {
+    font-size: 13px;
+    padding: 4px 6px;
+    /* Wraps under the status button when the day column is narrow */
+    flex: 1 1 110px;
+    min-width: 0;
+}
+
+.watchStatus {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.status-queued { background-color: #444; color: var(--text-color); }
+.status-watching { background-color: var(--figma-green); color: #0d2b1f; }
+.status-watched { background-color: #2a2a2a; color: #9a9a9a; text-decoration: line-through; }
+
+.watchSignOut {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: #777;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
