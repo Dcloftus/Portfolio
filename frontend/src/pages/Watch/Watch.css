@@ -1,362 +1,566 @@
-.watchWrapper {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    display: flex;
-    justify-content: center;
-    padding: 40px 16px;
-    min-height: 60vh;
-}
+/* Movie Nights: standalone look, separate from the portfolio theme */
 
-.watchContainer {
-    width: 100%;
-    max-width: 1400px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
+.mn {
+    --mn-bg: #f6f3ed;
+    --mn-surface: #ffffff;
+    --mn-ink: #1f1d1a;
+    --mn-muted: #6e6960;
+    --mn-line: #e3ddd2;
+    --mn-accent: #2f5d50;
+    --mn-accent-soft: #e6eeea;
+    --mn-danger: #a3322a;
 
-.watchContainer h1,
-.watchGate h1 {
-    color: var(--primary-color);
-    font-weight: 900;
-}
-
-.watchContainer h4 {
-    color: var(--primary-color);
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.watchMuted {
-    color: #9a9a9a;
-    font-size: 14px;
-    margin: 0;
-}
-
-.watchError {
-    color: var(--figma-red);
-    font-weight: 700;
-}
-
-/* Header */
-.watchHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.watchHeader p {
-    margin: 8px 0 0;
-}
-
-.watchHeaderActions,
-.watchPickActions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.watchButton {
-    background-color: var(--primary-color);
-    border: 2px solid var(--primary-color);
-    border-radius: 30px;
-    padding: 8px 24px;
-    color: var(--text-color);
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.watchButton:hover {
-    background-color: var(--primary-color-hover);
-    border-color: var(--primary-color-hover);
-}
-
-.watchButton.secondary {
-    background-color: transparent;
-    color: var(--primary-color);
-}
-
-.watchButton.secondary:hover {
-    background-color: rgba(253, 121, 47, 0.12);
-}
-
-/* Passcode gate */
-.watchGate {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-    max-width: 360px;
-    margin-top: 40px;
-}
-
-.watchGate input,
-.watchForm input,
-.watchForm select,
-.watchCardControls select {
-    background-color: transparent;
-    border: 2px solid #555;
-    border-radius: 6px;
-    color: var(--text-color);
-    padding: 8px 10px;
+    min-height: 100vh;
+    background: var(--mn-bg);
+    color: var(--mn-ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: 16px;
-    font-family: inherit;
-}
-
-.watchGate input {
-    width: 100%;
+    line-height: 1.45;
+    padding: 40px 32px 64px;
     box-sizing: border-box;
 }
 
-.watchForm select option,
-.watchCardControls select option {
-    background-color: var(--background-color);
+.mn *,
+.mn *::before,
+.mn *::after {
+    box-sizing: border-box;
 }
 
-/* Tonight's pick */
-.watchPick {
-    border: 2px solid var(--primary-color);
-    border-radius: 12px;
-    padding: 16px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.mn button,
+.mn input,
+.mn select,
+.mn textarea {
+    font: inherit;
+    color: inherit;
 }
 
-.watchPick p {
+.mn h1,
+.mn h2 {
     margin: 0;
-    font-size: 18px;
+    font-weight: 600;
 }
 
-/* Add form */
-.watchForm {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 14px;
-    align-items: end;
-    border: 2px solid #333;
-    border-radius: 12px;
-    padding: 20px;
+.mn h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
 }
 
-.watchForm label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-weight: 500;
+.mn h2 {
+    font-size: 15px;
+    margin-bottom: 8px;
 }
 
-.watchForm label.wide {
-    grid-column: 1 / -1;
-}
-
-/* Filters */
-.watchFilters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-}
-
-.watchChip {
-    background: transparent;
-    border: 2px solid #444;
-    border-radius: 20px;
-    padding: 6px 14px;
-    color: var(--text-color);
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.watchChip.active {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-}
-
-.watchToggle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 8px;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-/* Week */
-.watchWeek {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 12px;
-}
-
-@media (max-width: 1100px) {
-    .watchWeek {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    }
-}
-
-.watchDay {
-    background-color: #262626;
-    border: 2px solid transparent;
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-}
-
-.watchDay h4 {
-    margin-bottom: 2px;
-    font-size: 17px;
-}
-
-.watchDay.isToday {
-    border-color: var(--primary-color);
-}
-
-.watchTonight {
-    background-color: var(--primary-color);
-    color: var(--text-color);
-    border-radius: 10px;
-    padding: 1px 8px;
-    font-size: 12px;
-}
-
-/* Backlog */
-.watchBacklog h4 {
-    margin-bottom: 4px;
-}
-
-.watchBacklogGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 12px;
-    margin-top: 14px;
-}
-
-/* Cards */
-.watchCard {
-    background-color: #313131;
-    border-radius: 10px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
-}
-
-.watchCard.isWatched {
-    opacity: 0.55;
-}
-
-.watchCard h5 {
+.mn ul,
+.mn ol {
+    list-style: none;
     margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
+    padding: 0;
 }
 
-.watchNotes {
+.mnMuted {
+    color: var(--mn-muted);
     margin: 0;
+}
+
+.mnMuted.small {
     font-size: 13px;
-    color: #c8c0b9;
-    line-height: 1.4;
 }
 
-.watchCardTop {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.mnError {
+    color: var(--mn-danger);
+    margin: 0 0 16px;
 }
 
-.watchKind {
-    font-size: 12px;
-    color: #9a9a9a;
+.mnLoading {
+    color: var(--mn-muted);
 }
 
-.watchRemove {
-    margin-left: auto;
-    background: none;
-    border: none;
-    color: #888;
-    font-size: 20px;
-    line-height: 1;
+/* Buttons */
+.mnPrimary,
+.mnSecondary,
+.mnDanger {
+    border-radius: 8px;
+    padding: 8px 16px;
     cursor: pointer;
-    padding: 0 2px;
-}
-
-.watchRemove:hover {
-    color: var(--figma-red);
-}
-
-.watchService,
-.watchVibe {
-    font-size: 11px;
-    font-weight: 800;
-    border-radius: 6px;
-    padding: 2px 7px;
+    border: 1px solid transparent;
     white-space: nowrap;
 }
 
-.service-apple { background-color: #e8e8ed; color: #1d1d1f; }
-.service-disney { background-color: #113ccf; color: #fff; }
-.service-netflix { background-color: #e50914; color: #fff; }
-.service-peacock { background-color: #fcc72c; color: #1a1a1a; }
-.service-paramount { background-color: #0064ff; color: #fff; }
-.service-other { background-color: #555; color: #fff; }
-
-.watchVibe {
-    background-color: transparent;
-    border: 1px solid #555;
-    color: #c8c0b9;
+.mnPrimary {
+    background: var(--mn-accent);
+    border-color: var(--mn-accent);
+    color: #fff !important;
 }
 
-.vibe-scary {
-    border-color: var(--figma-purple);
-    color: var(--figma-purple);
+.mnPrimary:hover {
+    background: #244a40;
 }
 
-.watchCardControls {
+.mnSecondary {
+    background: var(--mn-surface);
+    border-color: var(--mn-line);
+}
+
+.mnSecondary:hover {
+    border-color: var(--mn-muted);
+}
+
+.mnDanger {
+    background: none;
+    color: var(--mn-danger) !important;
+    margin-right: auto;
+    padding-left: 0;
+}
+
+.mn button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.mn .mnLink {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--mn-muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Passcode */
+.mnGate {
+    max-width: 320px;
+    margin: 12vh auto 0;
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mnGate h1 {
+    margin-bottom: 16px;
+}
+
+.mnGate label {
+    font-size: 14px;
+    color: var(--mn-muted);
+}
+
+.mnGate input,
+.mnEditor input,
+.mnEditor select,
+.mnEditor textarea {
+    width: 100%;
+    background: var(--mn-surface);
+    border: 1px solid var(--mn-line);
+    border-radius: 8px;
+    padding: 9px 11px;
+}
+
+.mnGate input:focus,
+.mnEditor input:focus,
+.mnEditor select:focus,
+.mnEditor textarea:focus {
+    outline: 2px solid var(--mn-accent);
+    outline-offset: -1px;
+}
+
+/* Header */
+.mnHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.mnEyebrow {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mn-accent);
+}
+
+.mnBlurb {
+    margin: 8px 0 0;
+    color: var(--mn-muted);
+    max-width: 560px;
+}
+
+.mnHeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
-.watchCardControls select {
+.mnMonthNav {
+    display: flex;
+    border: 1px solid var(--mn-line);
+    border-radius: 8px;
+    background: var(--mn-surface);
+    overflow: hidden;
+}
+
+.mnMonthNav button {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.mnMonthNav button + button {
+    border-left: 1px solid var(--mn-line);
+}
+
+.mnMonthNav button:hover {
+    background: var(--mn-bg);
+}
+
+/* Layout */
+.mnBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Month grid */
+.mnGrid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: var(--mn-line);
+    gap: 1px;
+    border: 1px solid var(--mn-line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mnWeekday {
+    background: var(--mn-bg);
+    padding: 8px 10px;
     font-size: 13px;
-    padding: 4px 6px;
-    /* Wraps under the status button when the day column is narrow */
-    flex: 1 1 110px;
+    color: var(--mn-muted);
+}
+
+.mnCell {
+    background: var(--mn-surface);
+    min-height: 118px;
+    padding: 6px 8px 10px;
     min-width: 0;
 }
 
-.watchStatus {
+.mnCell.blank {
+    background: var(--mn-bg);
+}
+
+.mnCell.past {
+    background: #fbfaf7;
+}
+
+.mnCell.past .mnEntryName {
+    color: var(--mn-muted);
+}
+
+.mnDayNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    margin-bottom: 4px;
     border: none;
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 13px;
-    font-weight: 700;
+    border-radius: 13px;
+    background: none;
+    font-size: 14px;
+    color: var(--mn-muted);
     cursor: pointer;
 }
 
-.status-queued { background-color: #444; color: var(--text-color); }
-.status-watching { background-color: var(--figma-green); color: #0d2b1f; }
-.status-watched { background-color: #2a2a2a; color: #9a9a9a; text-decoration: line-through; }
+.mnDayNumber:hover {
+    background: var(--mn-bg);
+}
 
-.watchSignOut {
-    align-self: flex-start;
+.mnCell.today .mnDayNumber {
+    background: var(--mn-accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+.mnCell.today {
+    background: var(--mn-accent-soft);
+}
+
+/* An entry: checkbox + title/service */
+.mnEntry {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 2px 0;
+}
+
+.mnEntry input {
+    margin: 4px 0 0;
+    accent-color: var(--mn-accent);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.mnEntryText,
+.mnList button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     background: none;
     border: none;
-    color: #777;
-    text-decoration: underline;
-    cursor: pointer;
     padding: 0;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.mnEntryName {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.mnEntryText:hover .mnEntryName,
+.mnList button:hover .mnEntryName {
+    text-decoration: underline;
+}
+
+.mnEntryService {
+    font-size: 12px;
+    color: var(--mn-muted);
+}
+
+.mnEntry.watched .mnEntryName {
+    text-decoration: line-through;
+    color: var(--mn-muted);
+}
+
+/* Sidebar */
+.mnSide {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.mnList li + li {
+    margin-top: 10px;
+}
+
+.mnSide > .mnMuted.small {
+    margin-top: -12px;
+}
+
+.mnShowAll {
+    margin-top: 10px;
+}
+
+.mnSide > .mnLink {
+    align-self: flex-start;
+    margin-top: -16px;
+}
+
+/* Phone agenda (hidden on desktop) */
+.mnAgenda {
+    display: none;
+}
+
+/* Editor */
+.mnOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 29, 26, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.mnEditor {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: var(--mn-surface);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.mnEditor h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.mnEditor label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--mn-muted);
+}
+
+.mnEditor label > input,
+.mnEditor label > select,
+.mnEditor label > textarea {
+    color: var(--mn-ink);
+    font-size: 16px;
+}
+
+.mnEditor textarea {
+    resize: vertical;
+}
+
+.mnRow {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 10px;
+}
+
+.mnEditor .mnCheck {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    color: var(--mn-ink);
+}
+
+.mnCheck input {
+    width: auto;
+    accent-color: var(--mn-accent);
+}
+
+.mnEditorActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* Tablet: sidebar drops below */
+@media (max-width: 1000px) {
+    .mnBody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Phone: agenda instead of grid */
+@media (max-width: 720px) {
+    .mn {
+        padding: 24px 16px 48px;
+    }
+
+    .mn h1 {
+        font-size: 34px;
+    }
+
+    .mnHeaderActions {
+        width: 100%;
+    }
+
+    .mnHeaderActions {
+        gap: 8px;
+    }
+
+    .mnHeaderActions .mnPrimary {
+        margin-left: auto;
+    }
+
+    .mnHeaderActions .mnPrimary,
+    .mnHeaderActions .mnSecondary,
+    .mnMonthNav button {
+        padding: 8px 11px;
+    }
+
+    .mnGrid {
+        display: none;
+    }
+
+    .mnAgenda {
+        display: block;
+        background: var(--mn-surface);
+        border: 1px solid var(--mn-line);
+        border-radius: 10px;
+    }
+
+    .mnAgendaDay {
+        display: flex;
+        gap: 14px;
+        padding: 12px 14px;
+    }
+
+    .mnAgendaDay + .mnAgendaDay {
+        border-top: 1px solid var(--mn-line);
+    }
+
+    .mnAgendaDay.today {
+        background: var(--mn-accent-soft);
+    }
+
+    .mnAgendaDay.past {
+        color: var(--mn-muted);
+    }
+
+    .mnAgendaDate {
+        width: 34px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.15;
+    }
+
+    .mnAgendaDate span {
+        font-size: 12px;
+        color: var(--mn-muted);
+    }
+
+    .mnAgendaDate strong {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .mnAgendaDay.today .mnAgendaDate strong {
+        color: var(--mn-accent);
+    }
+
+    .mnAgendaDay ul {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .mnAgendaDay .mnEntryName {
+        font-size: 15px;
+    }
+
+    .mnAgendaEmpty {
+        background: none;
+        border: none;
+        padding: 6px 0;
+        color: #b3ada3;
+        font-size: 14px;
+        cursor: pointer;
+        text-align: left;
+    }
+
+    .mnRow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mnRow label:first-child {
+        grid-column: 1 / -1;
+    }
 }
