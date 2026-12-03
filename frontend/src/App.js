@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
 // Components
 import NavBar from './components/NavBar/NavBar'
@@ -17,11 +17,19 @@ import Playground from './pages/Playground/Playground';
 import LoftusCo from './pages/LoftusCo/LoftusCo';
 import Watch from './pages/Watch/Watch';
 
+// Pages that bring their own look and skip the portfolio nav and footer
+const STANDALONE = ['/watch'];
+
+function Chrome({ children }) {
+    const { pathname } = useLocation();
+    return STANDALONE.includes(pathname.toLowerCase().replace(/\/$/, '')) ? null : children;
+}
+
 function App() {
     return (
         <Router>
             <div className="App">
-			<NavBar />
+			<Chrome><NavBar /></Chrome>
 			<main>
 				<Routes>
 					<Route path="/" element={<Home />} />
@@ -37,7 +45,7 @@ function App() {
 
 				</Routes>
 			</main>
-			<Footer />
+			<Chrome><Footer /></Chrome>
             </div>
         </Router>
     );

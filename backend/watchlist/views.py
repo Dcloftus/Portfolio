@@ -31,7 +31,8 @@ def titles(request):
     if request.method == 'GET':
         return Response(TitleSerializer(Title.objects.all(), many=True).data)
 
-    serializer = TitleSerializer(data=request.data)
+    # Accepts one title or a list of them (the page's "Fill empty nights" sends a list)
+    serializer = TitleSerializer(data=request.data, many=isinstance(request.data, list))
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
