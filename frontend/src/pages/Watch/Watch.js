@@ -50,13 +50,16 @@ export const sameName = name => name.toLowerCase().replace(/[’‘]/g, "'").tri
 
 const SAVED_PREVIEW = 8;
 
+const dayLabel = key => fromKey(key).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const editable = t => ({ name: t.name.trim(), kind: t.kind, service: t.service, notes: t.notes });
+
 // Picks something for each empty night (keys sorted, 'YYYY-MM-DD'): seasonal picks first,
 // then the saved-for-later list, then the regular rotation. Never repeats a planned title.
 // Returns new titles to create and saved titles to move onto a date.
-export function planNights(titles, emptyDays) {
+export function planNights(titles, emptyDays, skipIds = []) {
     if (!emptyDays.length) return { creates: [], moves: [] };
     const used = plannedNames(titles, fromKey(emptyDays[0]));
-    const savedQueue = titles.filter(t => !t.date && !t.watched);
+    const savedQueue = titles.filter(t => !t.date && !t.watched && !skipIds.includes(t.id));
     const creates = [];
     const moves = [];
 
@@ -79,6 +82,7 @@ export default function Watch() {
     const [titles, setTitles] = useState(null);
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
+    const [notice, setNotice] = useState(null);
 
     const now = new Date();
     const [view, setView] = useState({ year: now.getFullYear(), month: now.getMonth() });
@@ -171,7 +175,13 @@ export default function Watch() {
         }
     };
 
-    const save = form => run(async () => {
+    const save = form => {
+        const original = titles.find(t => t.id === form.id);
+        if (original && form.watched && !original.watched && form.date > TODAY_KEY) return replaceNight(form, true);
+        return saveForm(form);
+    };
+
+    const saveForm = form => run(async () => {
         const body = JSON.stringify({ ...form, name: form.name.trim(), date: form.date || null });
         if (form.id) await request(String(form.id), { method: 'PATCH', body });
         else await request('', { method: 'POST', body });
@@ -185,10 +195,66 @@ export default function Watch() {
         await load();
     });
 
-    const toggleWatched = t => run(async () => {
-        setTitles(ts => ts.map(x => (x.id === t.id ? { ...x, watched: !x.watched } : x)));
-        await request(String(t.id), { method: 'PATCH', body: JSON.stringify({ watched: !t.watched }) });
+    // Takes a title off its upcoming night and puts a fresh pick there instead. Used when you
+    // mark something watched ahead of time (already seen it) or hit "Swap for something else".
+    // The old title goes to Saved for later, or out of sight if it's been watched.
+    const replaceNight = (title, markWatched) => run(async () => {
+        const original = titles.find(t => t.id === title.id);
+        const date = title.date;
+        const after = titles.map(t => (t.id === title.id ? { ...t, date: null, watched: markWatched || t.watched } : t));
+        const { creates, moves } = planNights(after, [date], [title.id]);
+
+        await request(String(title.id), {
+            method: 'PATCH',
+            body: JSON.stringify({ ...editable(title), date: null, watched: markWatched || title.watched }),
+        });
+
+        let replacement = null;
+        let undoReplacement = async () => {};
+        if (creates.length) {
+            replacement = await request('', { method: 'POST', body: JSON.stringify(creates[0]) });
+            undoReplacement = () => request(String(replacement.id), { method: 'DELETE' });
+        } else if (moves.length) {
+            replacement = after.find(t => t.id === moves[0].id);
+            await request(String(replacement.id), { method: 'PATCH', body: JSON.stringify({ date: date }) });
+            undoReplacement = () => request(String(replacement.id), { method: 'PATCH', body: JSON.stringify({ date: null }) });
+        }
+
+        setEditing(null);
+        await load();
+
+        const first = markWatched ? `Marked ${title.name} as watched` : `Moved ${title.name} to Saved for later`;
+        setNotice({
+            text: replacement
+                ? `${first} and put ${replacement.name} on ${dayLabel(date)}.`
+                : `${first}. Out of new ideas for ${dayLabel(date)}, so it's open.`,
+            undo: () => run(async () => {
+                setNotice(null);
+                await undoReplacement();
+                await request(String(original.id), {
+                    method: 'PATCH',
+                    body: JSON.stringify({ ...editable(original), date: original.date, watched: original.watched }),
+                });
+                await load();
+            }),
+        });
     });
+
+    // Checking off a future night means "we've already seen it", so that night gets a new pick.
+    // Tonight and earlier just get crossed off.
+    const toggleWatched = t => {
+        if (!t.watched && t.date > TODAY_KEY) return replaceNight(t, true);
+        return run(async () => {
+            setTitles(ts => ts.map(x => (x.id === t.id ? { ...x, watched: !x.watched } : x)));
+            await request(String(t.id), { method: 'PATCH', body: JSON.stringify({ watched: !t.watched }) });
+        });
+    };
+
+    useEffect(() => {
+        if (!notice) return;
+        const timer = setTimeout(() => setNotice(null), 10000);
+        return () => clearTimeout(timer);
+    }, [notice]);
 
     // Plans every empty night from today to the end of the viewed month: seasonal picks
     // first, then your saved-for-later list, then the regular rotation.
@@ -390,15 +456,24 @@ export default function Watch() {
                     initial={editing}
                     busy={busy}
                     onSave={save}
+                    onSwap={form => replaceNight(form, false)}
                     onDelete={remove}
                     onClose={() => setEditing(null)}
                 />
+            )}
+
+            {notice && (
+                <div className='mnNotice' role='status'>
+                    <span>{notice.text}</span>
+                    <button onClick={notice.undo} disabled={busy}>Undo</button>
+                    <button onClick={() => setNotice(null)} aria-label='Dismiss'>×</button>
+                </div>
             )}
         </div>
     );
 }
 
-function Editor({ initial, busy, onSave, onDelete, onClose }) {
+function Editor({ initial, busy, onSave, onSwap, onDelete, onClose }) {
     const [form, setForm] = useState(initial);
     const set = field => e => setForm({ ...form, [field]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
@@ -454,6 +529,9 @@ function Editor({ initial, busy, onSave, onDelete, onClose }) {
                     <label className='mnCheck'>
                         <input type='checkbox' checked={form.watched} onChange={set('watched')} />
                         We watched it
+                        {form.date > TODAY_KEY && !initial.watched && (
+                            <span className='mnHint'>We’ll pick something else for that night.</span>
+                        )}
                     </label>
                 )}
 
@@ -466,6 +544,16 @@ function Editor({ initial, busy, onSave, onDelete, onClose }) {
                             disabled={busy}
                         >
                             Remove
+                        </button>
+                    )}
+                    {form.id && initial.date >= TODAY_KEY && !initial.watched && (
+                        <button
+                            type='button'
+                            className='mnSecondary'
+                            onClick={() => onSwap({ ...form, date: initial.date })}
+                            disabled={busy}
+                        >
+                            Swap for something else
                         </button>
                     )}
                     <button type='button' className='mnSecondary' onClick={onClose}>Cancel</button>

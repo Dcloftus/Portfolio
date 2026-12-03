@@ -446,8 +446,54 @@
 .mnEditorActions {
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 6px;
+}
+
+.mnHint {
+    color: var(--mn-muted);
+    font-size: 13px;
+}
+
+/* "Marked X as watched and put Y on..." with Undo */
+.mnNotice {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--mn-ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 14px 12px 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1100;
+    font-size: 15px;
+}
+
+.mnNotice button {
+    background: none;
+    border: none;
+    color: #fff !important;
+    cursor: pointer;
+    padding: 4px 6px;
+    flex-shrink: 0;
+}
+
+.mnNotice button:first-of-type {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.mnNotice button:last-of-type {
+    font-size: 20px;
+    line-height: 1;
+    opacity: 0.7;
 }
 
 /* Tablet: sidebar drops below */

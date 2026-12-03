@@ -11,6 +11,8 @@ class Title(models.Model):
         ('netflix', 'Netflix'),
         ('peacock', 'Peacock'),
         ('paramount', 'Paramount+'),
+        ('hulu', 'Hulu'),
+        ('hbo', 'HBO Max'),
         ('other', 'Other'),
     ]
 

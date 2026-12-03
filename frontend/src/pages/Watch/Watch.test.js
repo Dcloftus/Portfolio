@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Watch, { planNights, sameName } from './Watch';
 import { seasonFor } from './ideas';
 
@@ -57,4 +57,56 @@ test('shows tonight’s pick after unlocking', async () => {
     render(<Watch />);
     expect((await screen.findAllByText('Klaus')).length).toBeGreaterThan(0);
     expect(global.fetch.mock.calls[0][1].headers['X-Watchlist-Key']).toBe('popcorn');
+});
+
+test('replacing a night skips the title being replaced', () => {
+    const titles = [
+        { id: 1, name: 'Silo', date: null, watched: false },
+        { id: 2, name: 'Bluey', date: null, watched: false },
+    ];
+    const { moves } = planNights(titles, ['2027-01-10'], [1]);
+    expect(moves).toEqual([{ id: 2, date: '2027-01-10' }]);
+});
+
+const keyFor = date =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+test('checking off a future night swaps in something new, and Undo puts it back', async () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const key = keyFor(tomorrow);
+    let rows = [{ id: 1, name: 'Klaus', kind: 'movie', service: 'netflix', date: key, watched: false, notes: '' }];
+
+    localStorage.setItem('watchPasscode', 'popcorn');
+    global.fetch = jest.fn(async (url, options = {}) => {
+        const method = options.method || 'GET';
+        const body = options.body ? JSON.parse(options.body) : null;
+        const id = Number(url.split('/').pop());
+        if (method === 'POST') {
+            const made = { id: 99, watched: false, ...body };
+            rows = [...rows, made];
+            return { ok: true, status: 201, json: async () => made };
+        }
+        if (method === 'PATCH') rows = rows.map(r => (r.id === id ? { ...r, ...body } : r));
+        if (method === 'DELETE') {
+            rows = rows.filter(r => r.id !== id);
+            return { ok: true, status: 204 };
+        }
+        return { ok: true, status: 200, json: async () => rows };
+    });
+
+    render(<Watch />);
+    // Tomorrow may be next month; the calendar opens on the current one
+    if (tomorrow.getDate() === 1) fireEvent.click(await screen.findByLabelText('Next month'));
+    fireEvent.click((await screen.findAllByLabelText('Watched Klaus'))[0]);
+
+    expect(await screen.findByText(/Marked Klaus as watched and put .+ on/)).toBeInTheDocument();
+    expect(rows.find(r => r.id === 1)).toMatchObject({ watched: true, date: null });
+    const replacement = rows.find(r => r.id === 99);
+    expect(replacement.date).toBe(key);
+    expect(replacement.name).not.toBe('Klaus');
+
+    fireEvent.click(screen.getByText('Undo'));
+    await waitFor(() => expect(rows).toHaveLength(1));
+    expect(rows[0]).toMatchObject({ id: 1, watched: false, date: key });
 });
